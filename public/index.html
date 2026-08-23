@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand Luxe - Hotel Management System</title>
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+  <div id="app">
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Modal Dialogs Container -->
+    <div id="modal-container" class="modal-container hidden">
+      <div class="modal-backdrop" onclick="closeModal()"></div>
+      <div id="modal-content-wrapper" class="modal-card">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+
+    <!-- ==================== AUTH VIEW ==================== -->
+    <section id="auth-view" class="view auth-view active">
+      <div class="auth-wrapper">
+        <div class="auth-brand-pane">
+          <div class="brand-glow"></div>
+          <div class="brand-content">
+            <div class="brand-logo-badge">
+              <i class="fa-solid fa-hotel"></i>
+            </div>
+            <h1 class="brand-title">Grand Luxe <span>Resort & Spa</span></h1>
+            <p class="brand-tagline">Complete Modern Hotel Management System with real-time room reservations, guest portfolio management, billing & live analytics.</p>
+            
+            <div class="quick-login-pills">
+              <div class="pill-label">Fast Demo Switcher:</div>
+              <div class="pill-buttons">
+                <button class="pill-btn" onclick="quickLogin('admin')">
+                  <i class="fa-solid fa-shield-halved"></i> Quick Admin
+                </button>
+                <button class="pill-btn" onclick="quickLogin('guest1')">
+                  <i class="fa-solid fa-user-check"></i> Guest: Abraham
+                </button>
+                <button class="pill-btn" onclick="quickLogin('guest2')">
+                  <i class="fa-solid fa-user-check"></i> Guest: Phidophelia
+                </button>
+              </div>
+            </div>
+
+            <div class="system-stats-preview">
+              <div class="mini-stat">
+                <span class="mini-stat-num" id="auth-room-count">4</span>
+                <span class="mini-stat-label">Luxury Rooms</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-num" id="auth-active-bookings">3</span>
+                <span class="mini-stat-label">Active Bookings</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-num">99.8%</span>
+                <span class="mini-stat-label">Guest Rating</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-form-pane">
+          <div class="auth-card">
+            <!-- Tabs -->
+            <div class="auth-tabs">
+              <button id="tab-login" class="tab-btn active" onclick="switchAuthTab('login')">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+              </button>
+              <button id="tab-register" class="tab-btn" onclick="switchAuthTab('register')">
+                <i class="fa-solid fa-user-plus"></i> New Guest Account
+              </button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="form-login" class="auth-form" onsubmit="handleLogin(event)">
+              <div class="form-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in to manage your bookings or access administrative tools.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="login-username"><i class="fa-solid fa-user"></i> Username</label>
+                <input type="text" id="login-username" placeholder="e.g. phiwo (Admin) or abraham" required autocomplete="username">
+              </div>
+
+              <div class="form-group">
+                <label for="login-password"><i class="fa-solid fa-lock"></i> Password</label>
+                <div class="password-wrapper">
+                  <input type="password" id="login-password" placeholder="Enter password" required autocomplete="current-password">
+                  <button type="button" class="toggle-pwd-btn" onclick="togglePasswordVisibility('login-password')">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="demo-credentials-box">
+                <div class="demo-cred-title"><i class="fa-solid fa-circle-info"></i> Pre-configured accounts:</div>
+                <div class="cred-row"><strong>Admin:</strong> <code>phiwo</code> / <code>phiwo</code></div>
+                <div class="cred-row"><strong>Guest 1:</strong> <code>abraham</code> / <code>abr</code></div>
+                <div class="cred-row"><strong>Guest 2:</strong> <code>phi</code> / <code>phi</code></div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">
+                <i class="fa-solid fa-right-to-bracket"></i> Access Dashboard
+              </button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="form-register" class="auth-form hidden" onsubmit="handleRegister(event)">
+              <div class="form-header">
+                <h2>Create Guest Account</h2>
+                <p>Register as a new hotel guest to book luxury rooms immediately.</p>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="reg-name"><i class="fa-solid fa-id-badge"></i> First Name</label>
+                  <input type="text" id="reg-name" placeholder="First name" required>
+                </div>
+                <div class="form-group">
+                  <label for="reg-surname"><i class="fa-solid fa-id-badge"></i> Last Name</label>
+                  <input type="text" id="reg-surname" placeholder="Last name" required>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="reg-dob"><i class="fa-solid fa-calendar"></i> Date of Birth</label>
+                  <input type="date" id="reg-dob" required>
+                </div>
+                <div class="form-group">
+                  <label for="reg-gender"><i class="fa-solid fa-venus-mars"></i> Gender</label>
+                  <select id="reg-gender">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="reg-username"><i class="fa-solid fa-user"></i> Username</label>
+                  <input type="text" id="reg-username" placeholder="Choose username" required>
+                </div>
+                <div class="form-group">
+                  <label for="reg-password"><i class="fa-solid fa-lock"></i> Password</label>
+                  <input type="password" id="reg-password" placeholder="Create password" required>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="reg-phone"><i class="fa-solid fa-phone"></i> Cellphone</label>
+                  <input type="tel" id="reg-phone" placeholder="0821234567" required>
+                </div>
+                <div class="form-group">
+                  <label for="reg-email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                  <input type="email" id="reg-email" placeholder="guest@example.com" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-emergency"><i class="fa-solid fa-phone-volume"></i> Emergency Contact Number</label>
+                <input type="tel" id="reg-emergency" placeholder="0839876543" required>
+              </div>
+
+              <button type="submit" class="btn btn-accent btn-block">
+                <i class="fa-solid fa-user-check"></i> Complete Registration & Login
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DASHBOARD VIEW ==================== -->
+    <section id="dashboard-view" class="view dashboard-view">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <i class="fa-solid fa-hotel"></i>
+            <div>
+              <h3>Grand Luxe</h3>
+              <span id="sidebar-role-badge" class="badge badge-admin">ADMIN</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="user-profile-preview">
+          <div class="user-avatar" id="sidebar-avatar">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="user-info">
+            <h4 id="sidebar-username">Phiwokwakhe Khathwane</h4>
+            <span id="sidebar-userid" class="text-muted">ID: ADM-001</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <!-- Common Guest / Admin Sections -->
+          <div class="nav-section-label">NAVIGATION</div>
+
+          <!-- ADMIN ONLY LINKS -->
+          <div id="nav-admin-group" class="nav-group">
+            <button class="nav-link active" onclick="switchNavTab('admin-stats')">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Live Statistics</span>
+            </button>
+            <button class="nav-link" onclick="switchNavTab('admin-rooms')">
+              <i class="fa-solid fa-door-open"></i>
+              <span>Room Management</span>
+            </button>
+            <button class="nav-link" onclick="switchNavTab('admin-bookings')">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span>All Bookings</span>
+            </button>
+            <button class="nav-link" onclick="switchNavTab('admin-guests')">
+              <i class="fa-solid fa-users"></i>
+              <span>Guest Directory</span>
+            </button>
+            <button class="nav-link" onclick="switchNavTab('admin-history')">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span>Historical Archive</span>
+            </button>
+          </div>
+
+          <!-- GUEST ONLY LINKS -->
+          <div id="nav-guest-group" class="nav-group hidden">
+            <button class="nav-link active" onclick="switchNavTab('guest-book')">
+              <i class="fa-solid fa-bed"></i>
+              <span>Reserve a Room</span>
+            </button>
+            <button class="nav-link" onclick="switchNavTab('guest-bookings')">
+              <i class="fa-solid fa-bookmark"></i>
+              <span>My Reservations</span>
+              <span id="guest-booking-badge" class="nav-counter">0</span>
+            </button>
+            <button class="nav-link" onclick="switchNavTab('guest-profile')">
+              <i class="fa-solid fa-id-card"></i>
+              <span>Profile & Wallet</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="btn btn-outline-danger btn-block" onclick="handleLogout()">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Dashboard Content -->
+      <main class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <h2 id="page-heading">Dashboard Overview</h2>
+            <p id="page-subheading" class="text-muted">Welcome to the central management portal</p>
+          </div>
+          <div class="topbar-right">
+            <div class="live-clock">
+              <i class="fa-regular fa-clock"></i> <span id="clock-display">00:00:00</span>
+            </div>
+            <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+              <i class="fa-solid fa-moon" id="theme-icon"></i>
+            </button>
+            <div class="topbar-chip" id="topbar-wallet-chip">
+              <span class="chip-label">Wallet:</span>
+              <span class="chip-value text-success" id="topbar-wallet-val">$0.00</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Dynamic Panels -->
+        <div class="content-body">
+          <!-- ================= ADMIN: STATISTICS ================= -->
+          <section id="panel-admin-stats" class="tab-panel active">
+            <div class="stats-grid">
+              <div class="stat-card stat-indigo">
+                <div class="stat-icon"><i class="fa-solid fa-door-open"></i></div>
+                <div class="stat-info">
+                  <span class="stat-title">Total Rooms</span>
+                  <h3 id="stat-total-rooms" class="stat-value">0</h3>
+                  <span class="stat-desc text-muted"><span id="stat-available-rooms">0</span> Ready to Book</span>
+                </div>
+              </div>
+              <div class="stat-card stat-emerald">
+                <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                <div class="stat-info">
+                  <span class="stat-title">Active Bookings</span>
+                  <h3 id="stat-active-bookings" class="stat-value">0</h3>
+                  <span class="stat-desc text-muted"><span id="stat-stay-days">0</span> Total Guest Nights</span>
+                </div>
+              </div>
+              <div class="stat-card stat-amber">
+                <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                <div class="stat-info">
+                  <span class="stat-title">Registered Guests</span>
+                  <h3 id="stat-total-guests" class="stat-value">0</h3>
+                  <span class="stat-desc text-muted">Verified profiles</span>
+                </div>
+              </div>
+              <div class="stat-card stat-purple">
+                <div class="stat-icon"><i class="fa-solid fa-vault"></i></div>
+                <div class="stat-info">
+                  <span class="stat-title">Gross Revenue</span>
+                  <h3 id="stat-total-revenue" class="stat-value">$0.00</h3>
+                  <span class="stat-desc text-muted"><span id="stat-pending-revenue">$0.00</span> pending</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dashboard Visual Layout -->
+            <div class="dashboard-grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <h3><i class="fa-solid fa-hotel text-primary"></i> Live Room Status Map</h3>
+                  <button class="btn btn-sm btn-outline" onclick="switchNavTab('admin-rooms')">Manage</button>
+                </div>
+                <div class="card-body">
+                  <div id="stats-room-map" class="room-badges-grid">
+                    <!-- Dynamic Badges -->
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3><i class="fa-solid fa-bolt text-accent"></i> Recent Activity Log</h3>
+                  <span class="badge badge-outline">Live Feed</span>
+                </div>
+                <div class="card-body">
+                  <div id="stats-activity-feed" class="activity-feed">
+                    <!-- Dynamic items -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= ADMIN: ROOMS ================= -->
+          <section id="panel-admin-rooms" class="tab-panel">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <div class="filter-group">
+                  <label><i class="fa-solid fa-filter"></i> Type:</label>
+                  <select id="admin-room-filter-type" onchange="renderAdminRooms()">
+                    <option value="all">All Rooms</option>
+                    <option value="single">Single Rooms</option>
+                    <option value="double">Double Rooms</option>
+                  </select>
+                </div>
+                <div class="filter-group">
+                  <label><i class="fa-solid fa-wrench"></i> Status:</label>
+                  <select id="admin-room-filter-status" onchange="renderAdminRooms()">
+                    <option value="all">All Statuses</option>
+                    <option value="available">Available (Unhidden)</option>
+                    <option value="maintenance">Under Maintenance (Hidden)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="toolbar-right">
+                <button class="btn btn-primary" onclick="openAddRoomModal()">
+                  <i class="fa-solid fa-plus"></i> Add New Room
+                </button>
+              </div>
+            </div>
+
+            <div class="two-column-layout">
+              <div class="panel-list-container">
+                <div id="admin-room-list" class="item-selection-list">
+                  <!-- Rooms rendered here -->
+                </div>
+              </div>
+              <div class="panel-details-container">
+                <div id="admin-room-details-card" class="card detail-card">
+                  <!-- Selected room details -->
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= ADMIN: BOOKINGS ================= -->
+          <section id="panel-admin-bookings" class="tab-panel">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <div class="search-input-wrapper">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" id="admin-bookings-search" placeholder="Search by Guest name or Room..." oninput="renderAdminBookings()">
+                </div>
+              </div>
+              <div class="toolbar-right">
+                <span class="badge badge-info"><span id="admin-booking-count">0</span> Active Bookings</span>
+              </div>
+            </div>
+
+            <div class="two-column-layout">
+              <div class="panel-list-container">
+                <div id="admin-booking-list" class="item-selection-list">
+                  <!-- Bookings list -->
+                </div>
+              </div>
+              <div class="panel-details-container">
+                <div id="admin-booking-details-card" class="card detail-card">
+                  <!-- Selected booking details -->
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= ADMIN: GUESTS ================= -->
+          <section id="panel-admin-guests" class="tab-panel">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <div class="search-input-wrapper">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" id="admin-guest-search" placeholder="Search guests by Name, ID, or Surname..." oninput="renderAdminGuests()">
+                </div>
+              </div>
+            </div>
+
+            <div class="two-column-layout">
+              <div class="panel-list-container">
+                <div id="admin-guest-list" class="item-selection-list">
+                  <!-- Guests rendered here -->
+                </div>
+              </div>
+              <div class="panel-details-container">
+                <div id="admin-guest-details-card" class="card detail-card">
+                  <!-- Selected guest details -->
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= ADMIN: HISTORICAL ARCHIVE ================= -->
+          <section id="panel-admin-history" class="tab-panel">
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-clock-rotate-left text-amber"></i> Historical Booking Archive</h3>
+                <span class="badge badge-outline">Stored Data Warehouse</span>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Booking ID</th>
+                        <th>Guest Name</th>
+                        <th>Room</th>
+                        <th>Check-in Date</th>
+                        <th>Nights</th>
+                        <th>Final Fee</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-history-tbody">
+                      <!-- Archived entries -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= GUEST: RESERVE ROOM ================= -->
+          <section id="panel-guest-book" class="tab-panel">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <div class="filter-pills">
+                  <button class="pill-filter active" onclick="setGuestRoomFilter('all', this)">All Luxury Rooms</button>
+                  <button class="pill-filter" onclick="setGuestRoomFilter('single', this)">Single Suites</button>
+                  <button class="pill-filter" onclick="setGuestRoomFilter('double', this)">Double / Executive</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="two-column-layout">
+              <div class="panel-list-container">
+                <div id="guest-available-rooms-list" class="item-selection-list">
+                  <!-- Rooms list -->
+                </div>
+              </div>
+              <div class="panel-details-container">
+                <div id="guest-room-booking-card" class="card detail-card">
+                  <!-- Booking wizard -->
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= GUEST: MY RESERVATIONS ================= -->
+          <section id="panel-guest-bookings" class="tab-panel">
+            <div class="two-column-layout">
+              <div class="panel-list-container">
+                <div id="guest-my-bookings-list" class="item-selection-list">
+                  <!-- My reservations -->
+                </div>
+              </div>
+              <div class="panel-details-container">
+                <div id="guest-my-booking-details" class="card detail-card">
+                  <!-- Details & Payment/Cancellation actions -->
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= GUEST: PROFILE & WALLET ================= -->
+          <section id="panel-guest-profile" class="tab-panel">
+            <div class="profile-grid">
+              <!-- Profile Info & Contact details -->
+              <div class="card">
+                <div class="card-header">
+                  <h3><i class="fa-solid fa-address-card text-primary"></i> Guest Information</h3>
+                </div>
+                <div class="card-body">
+                  <form id="form-update-profile" onsubmit="handleUpdateProfile(event)">
+                    <div class="form-grid-2">
+                      <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" id="prof-name" disabled class="input-disabled">
+                      </div>
+                      <div class="form-group">
+                        <label>Surname</label>
+                        <input type="text" id="prof-surname" disabled class="input-disabled">
+                      </div>
+                    </div>
+                    <div class="form-grid-2">
+                      <div class="form-group">
+                        <label>Guest ID</label>
+                        <input type="text" id="prof-userid" disabled class="input-disabled">
+                      </div>
+                      <div class="form-group">
+                        <label>Date of Birth / Age</label>
+                        <input type="text" id="prof-dob" disabled class="input-disabled">
+                      </div>
+                    </div>
+
+                    <h4 class="sub-divider"><i class="fa-solid fa-phone"></i> Editable Contact Details</h4>
+                    <div class="form-group">
+                      <label for="prof-email">Email Address</label>
+                      <input type="email" id="prof-email" required>
+                    </div>
+                    <div class="form-grid-2">
+                      <div class="form-group">
+                        <label for="prof-phone">Cellphone Number</label>
+                        <input type="tel" id="prof-phone" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="prof-emergency">Emergency Number</label>
+                        <input type="tel" id="prof-emergency" required>
+                      </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                      <i class="fa-solid fa-floppy-disk"></i> Update Contact Details
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Wallet & Password Management -->
+              <div class="card">
+                <div class="card-header">
+                  <h3><i class="fa-solid fa-wallet text-success"></i> Account Wallet & Balance</h3>
+                </div>
+                <div class="card-body">
+                  <div class="wallet-balance-box">
+                    <div class="balance-item">
+                      <span class="bal-label">Available Balance</span>
+                      <h2 id="prof-balance" class="bal-val text-success">$0.00</h2>
+                    </div>
+                    <div class="balance-item">
+                      <span class="bal-label">Outstanding Balance</span>
+                      <h2 id="prof-owing" class="bal-val text-danger">$0.00</h2>
+                    </div>
+                  </div>
+
+                  <div class="wallet-actions">
+                    <h4>Top Up Account Balance</h4>
+                    <div class="topup-row">
+                      <input type="number" id="wallet-deposit-input" min="10" step="10" placeholder="Deposit amount (e.g. 500)" value="500">
+                      <button class="btn btn-success" onclick="handleDepositWallet()">
+                        <i class="fa-solid fa-circle-dollar-to-slot"></i> Deposit Funds
+                      </button>
+                    </div>
+                  </div>
+
+                  <hr class="card-divider">
+
+                  <div class="password-change-section">
+                    <h4><i class="fa-solid fa-key"></i> Security: Change Password</h4>
+                    <form id="form-change-password" onsubmit="handleChangePassword(event)">
+                      <div class="form-grid-2">
+                        <div class="form-group">
+                          <label for="prof-new-pwd">New Password</label>
+                          <input type="password" id="prof-new-pwd" placeholder="Enter new password" required>
+                        </div>
+                        <div class="form-group">
+                          <label for="prof-confirm-pwd">Confirm Password</label>
+                          <input type="password" id="prof-confirm-pwd" placeholder="Confirm new password" required>
+                        </div>
+                      </div>
+                      <button type="submit" class="btn btn-outline">
+                        <i class="fa-solid fa-lock"></i> Update Password
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Transaction History Log -->
+            <div class="card mt-4">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-receipt text-accent"></i> Wallet Transaction History</h3>
+              </div>
+              <div class="card-body">
+                <div id="prof-transactions-list" class="transactions-list">
+                  <!-- Rendered transactions -->
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>

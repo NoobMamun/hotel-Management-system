@@ -1,0 +1,249 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{381BB8BE-5F4B-4915-A4D9-5C96A0BC568C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>HotelManangementControlLibrary</RootNamespace>
+    <AssemblyName>HotelManangementControlLibrary</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ComponentFactory.Krypton.Docking">
+      <HintPath>..\..\..\Frameworks\Desktop Applications\ComponentFactory.Krypton.Docking.dll</HintPath>
+    </Reference>
+    <Reference Include="ComponentFactory.Krypton.Navigator">
+      <HintPath>..\..\..\Frameworks\Desktop Applications\ComponentFactory.Krypton.Navigator.dll</HintPath>
+    </Reference>
+    <Reference Include="ComponentFactory.Krypton.Ribbon">
+      <HintPath>..\..\..\Frameworks\Desktop Applications\ComponentFactory.Krypton.Ribbon.dll</HintPath>
+    </Reference>
+    <Reference Include="ComponentFactory.Krypton.Toolkit">
+      <HintPath>..\..\..\Frameworks\Desktop Applications\ComponentFactory.Krypton.Toolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="ComponentFactory.Krypton.Workspace">
+      <HintPath>..\..\..\Frameworks\Desktop Applications\ComponentFactory.Krypton.Workspace.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Custome Message Box Form\CdlgDisplayRoomInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Custome Message Box Form\CdlgDisplayRoomInfo.Designer.cs">
+      <DependentUpon>CdlgDisplayRoomInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\Admin\BookingsControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Dashboard\Admin\BookingsControl.Designer.cs">
+      <DependentUpon>BookingsControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\Admin\GuestsControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Dashboard\Admin\GuestsControl.Designer.cs">
+      <DependentUpon>GuestsControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\Admin\HistoricalBookingsControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Dashboard\Admin\HistoricalBookingsControl.Designer.cs">
+      <DependentUpon>HistoricalBookingsControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\Admin\HotelStatisticsControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Dashboard\Admin\HotelStatisticsControl.Designer.cs">
+      <DependentUpon>HotelStatisticsControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\Admin\RoomsControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Dashboard\Admin\RoomsControl.Designer.cs">
+      <DependentUpon>RoomsControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\Admin\StaffControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Dashboard\Admin\StaffControl.Designer.cs">
+      <DependentUpon>StaffControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\Guest\GuestManangeBookingsControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Dashboard\Guest\GuestManangeBookingsControl.Designer.cs">
+      <DependentUpon>GuestManangeBookingsControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\Guest\GuestCurrentBookingControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Dashboard\Guest\GuestCurrentBookingControl.Designer.cs">
+      <DependentUpon>GuestCurrentBookingControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\Guest\GuestProfileControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Dashboard\Guest\GuestProfileControl.Designer.cs">
+      <DependentUpon>GuestProfileControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\RoomBookingControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Dashboard\RoomBookingControl.Designer.cs">
+      <DependentUpon>RoomBookingControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GlobalSuppressions.cs" />
+    <Compile Include="Input Forms\CdlgAddRoomFeature.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Input Forms\CdlgAddRoomFeature.Designer.cs">
+      <DependentUpon>CdlgAddRoomFeature.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Input Forms\CdlgDeposit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Input Forms\CdlgDeposit.Designer.cs">
+      <DependentUpon>CdlgDeposit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Input Forms\CdlgNewFeature.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Input Forms\CdlgNewFeature.Designer.cs">
+      <DependentUpon>CdlgNewFeature.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Input Forms\CdlgPayBooking.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Input Forms\CdlgPayBooking.Designer.cs">
+      <DependentUpon>CdlgPayBooking.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Login_SignUp\LogInControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Login_SignUp\LogInControl.Designer.cs">
+      <DependentUpon>LogInControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Login_SignUp\SignInControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Login_SignUp\SignInControl.Designer.cs">
+      <DependentUpon>SignInControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Service\Filter.cs" />
+    <Compile Include="Service\Messages.cs" />
+    <Service Include="{94E38DFF-614B-4cbd-B67C-F211BB35CE8B}" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Custome Message Box Form\CdlgDisplayRoomInfo.resx">
+      <DependentUpon>CdlgDisplayRoomInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboard\Admin\BookingsControl.resx">
+      <DependentUpon>BookingsControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboard\Admin\GuestsControl.resx">
+      <DependentUpon>GuestsControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboard\Admin\HistoricalBookingsControl.resx">
+      <DependentUpon>HistoricalBookingsControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboard\Admin\HotelStatisticsControl.resx">
+      <DependentUpon>HotelStatisticsControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboard\Admin\RoomsControl.resx">
+      <DependentUpon>RoomsControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboard\Admin\StaffControl.resx">
+      <DependentUpon>StaffControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboard\Guest\GuestManangeBookingsControl.resx">
+      <DependentUpon>GuestManangeBookingsControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboard\Guest\GuestCurrentBookingControl.resx">
+      <DependentUpon>GuestCurrentBookingControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboard\Guest\GuestProfileControl.resx">
+      <DependentUpon>GuestProfileControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboard\RoomBookingControl.resx">
+      <DependentUpon>RoomBookingControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Input Forms\CdlgAddRoomFeature.resx">
+      <DependentUpon>CdlgAddRoomFeature.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Input Forms\CdlgDeposit.resx">
+      <DependentUpon>CdlgDeposit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Input Forms\CdlgNewFeature.resx">
+      <DependentUpon>CdlgNewFeature.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Input Forms\CdlgPayBooking.resx">
+      <DependentUpon>CdlgPayBooking.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login_SignUp\LogInControl.resx">
+      <DependentUpon>LogInControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login_SignUp\SignInControl.resx">
+      <DependentUpon>SignInControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LibraryManangementSystemLib\HotelManangementSystemLibrary.csproj">
+      <Project>{26d4ead9-bcd2-450d-a614-e65125b74496}</Project>
+      <Name>HotelManangementSystemLibrary</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\UIServiceLibrary\UIServiceLibrary.csproj">
+      <Project>{63d2f792-56a5-4a3c-8bed-7101b9d04d8a}</Project>
+      <Name>UIServiceLibrary</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="images\double.jpeg" />
+    <Content Include="images\generaluser.png" />
+    <Content Include="images\sign-up.png" />
+    <Content Include="images\single.jpg" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

@@ -1,0 +1,162 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{085B6864-1682-4093-A9B8-3618DA21EB69}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>HotelManangementSystemUI</RootNamespace>
+    <AssemblyName>HotelManangementSystemUI</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ComponentFactory.Krypton.Docking">
+      <HintPath>..\..\..\Frameworks\Desktop Applications\Krypton-master\Bin\ComponentFactory.Krypton.Docking.dll</HintPath>
+    </Reference>
+    <Reference Include="ComponentFactory.Krypton.Toolkit">
+      <HintPath>..\..\..\Frameworks\Desktop Applications\ComponentFactory.Krypton.Toolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Dashboard\CfrmDashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dashboard\CfrmDashboard.Designer.cs">
+      <DependentUpon>CfrmDashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FactoryTest.cs" />
+    <Compile Include="Input Forms\CdlgCancelBookingGuest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Input Forms\CdlgCancelBookingGuest.Designer.cs">
+      <DependentUpon>CdlgCancelBookingGuest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Input Forms\CdlgConfirmUpdateBooking.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Input Forms\CdlgConfirmUpdateBooking.Designer.cs">
+      <DependentUpon>CdlgConfirmUpdateBooking.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Input Forms\CdlgCustomRooms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Input Forms\CdlgCustomRooms.Designer.cs">
+      <DependentUpon>CdlgCustomRooms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Login_SignUp\Login_Sign_Up.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Login_SignUp\Login_Sign_Up.Designer.cs">
+      <DependentUpon>Login_Sign_Up.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Dashboard\CfrmDashboard.resx">
+      <DependentUpon>CfrmDashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Input Forms\CdlgCancelBookingGuest.resx">
+      <DependentUpon>CdlgCancelBookingGuest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Input Forms\CdlgConfirmUpdateBooking.resx">
+      <DependentUpon>CdlgConfirmUpdateBooking.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Input Forms\CdlgCustomRooms.resx">
+      <DependentUpon>CdlgCustomRooms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login_SignUp\Login_Sign_Up.resx">
+      <DependentUpon>Login_Sign_Up.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="..\.editorconfig">
+      <Link>.editorconfig</Link>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HotelManangementControlLibrary\HotelManangementControlLibrary.csproj">
+      <Project>{381bb8be-5f4b-4915-a4d9-5c96a0bc568c}</Project>
+      <Name>HotelManangementControlLibrary</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LibraryManangementSystemLib\HotelManangementSystemLibrary.csproj">
+      <Project>{26d4ead9-bcd2-450d-a614-e65125b74496}</Project>
+      <Name>HotelManangementSystemLibrary</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\UIServiceLibrary\UIServiceLibrary.csproj">
+      <Project>{63d2f792-56a5-4a3c-8bed-7101b9d04d8a}</Project>
+      <Name>UIServiceLibrary</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Content Include="images\adminuser.png" />
+    <Content Include="images\book-online.png" />
+    <Content Include="images\defaulters-list.png" />
+    <Content Include="images\digital-data.png" />
+    <Content Include="images\digital-inventory.png" />
+    <Content Include="images\generaluser.png" />
+    <Content Include="images\hotel-icon.png" />
+    <Content Include="images\search-online.png" />
+    <Content Include="images\sign-up.png" />
+    <Content Include="images\writer.png" />
+    <None Include="Resources\close.png" />
+    <None Include="Resources\single.jpg" />
+    <None Include="Resources\double.jpeg" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

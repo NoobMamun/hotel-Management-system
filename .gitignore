@@ -1,0 +1,33 @@
+# Node.js
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# .NET / Visual Studio
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+*.pdb
+*.ilk
+*.meta
+*.iobj
+*.ipdb
+.vs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
